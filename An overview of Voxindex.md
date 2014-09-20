@@ -42,7 +42,7 @@ At some suitably high level, VoxIndex takes the form of an app that spends its t
 
 The speech targets VoxIndex recognizes are short phrases that denote specific documents or locations in documents. For most purposes, such a target resolves into a URL. Having the URL in hand, it's then merely a matter of retrieving content at that URL and displaying it for the user's edification. 
 
-And VoxIndex can even help out if you all you have is a physical, dead-tree version of a document. For example, if I could say "definition of compactness" and get back a snappy response of "page 73", it surely beats having to having to do the index-surfing and page-flipping that conventional lookup entails. (And we can think about other applications, too, like: in your favorite grocery store, you might ask, "where are the raisins?" and get back "On aisle 4 near the back".)
+And VoxIndex can even help out if all you have is a physical, dead-tree version of a document. For example, if I could say "definition of compactness" and get back a snappy response of "page 73", it surely beats having to having to do the index-surfing and page-flipping that conventional lookup entails. (And we can think about other applications, too, like: in your favorite grocery store, you might ask, "where are the raisins?" and get back "On aisle 4 near the back".)
 
 It's worth noting that the lookup process doesn't always result in a unique outcome. Overloaded methods, for example, give rise to multiple results, as do index entries that point to multiple locations (the entry for 'ignore' in the CSS 2.1 spec has 17 entries, for example). In such a case, VoxIndex simply returns _all_ of the results, and makes it fast and easy for the user to page through them.
 
