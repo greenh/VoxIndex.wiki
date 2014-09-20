@@ -11,11 +11,11 @@ To illustrate the problem, here's a couple of situations, both of which I've act
 Well, gee, the information I need is out there, and I know how to get to it; so what's the problem? 
 The problem is that the process of looking things up is _expensive_. 
 
-To look up a Java method in the standard Java JDK, for example, I need to load the appropriate Javadoc page in a browser; laboriously scroll through an alphabetical list of about 3000 Java classes; click on the one specific class I want, to get the class's page loaded in the browser; and scroll down through the methods until I get the method I'm looking for. 
+for example, to look up a Java method in the standard Java JDK Javadoc (I'm going to use Javadoc as an victim here, as it's been my primary lab animal) I need to load the appropriate Javadoc page in a browser; laboriously scroll through an alphabetical list of about 3000 Java classes; click on the one specific class I want, to get the class's page loaded in the browser; and scroll down through the methods until I get the method I'm looking for. 
 
-To look up some artifact in my textbook, I might need to consult the index or table of contents, and page through its references (turning pages until I get to the right page!) until I find the one I want. Artifacts with identifying numbers help, a little: knowing that I want "Theorem 2.3", for example, is nice, because at least I expect that I can limit my looking-up to Chapter 2, somewhere between any theorems 2.2 and 2.4; but I'm still limited by my page-turning speed.
+To look up some artifact in a textbook, I might need to consult the index or table of contents, and page through its references (turning pages until I get to the right page!) until I find the one I want. Artifacts with identifying numbers help, a little: knowing that I want "Theorem 2.3", for example, is nice, because at least I expect that I can limit my looking-up to Chapter 2, somewhere between any theorems 2.2 and 2.4; but I'm still limited by my page-turning speed.
 
-Have you ever had to get to a file on your computer that's buried down in a dozen layers of directories? You know just where it is. But if you're starting from the root directory using a conventional file explorer or chooser dialog, it does take a while to get there, no?
+Or, another case: have you ever had to get to a file on your computer that's buried down in a dozen layers of directories? You know just where it is. But if you're starting from the root directory using a conventional file explorer or chooser dialog, it does take a while to get there, doesn't it?
 
 Now, none of these are life-threatening when encountered on an occasional basis. However, I find myself doing them a _lot_---and marveling at just how much time I'm spending just "looking up" stuff. It adds up!
 There's a nastier problem, though, which has at times nearly driven me to distraction.
@@ -24,7 +24,7 @@ My experience is that doing proofs and programming are alike in an interesting w
 
 But that context, that train of thought, is extremely fragile. My mental resources are modest and limited, and their contents are volatile. When I need to look something up, if the act of doing the looking-up involves more than trivial mental engagement, my train of thought is toast, gone, fizzled, evaporated. To be sure, I can usually manage to recreate the train of thought, sooner or later; but that's always a frustrating, time-consuming, exquisitely painful process.
 
-Have you ever gone to the effort of looking something up, but when you find it, you can't remember why it was you wanted to look it up? 
+Have you ever gone to the effort of looking something up, but when you find it, you can't remember why it was you wanted to look it up? Yeesh.
 
 So, there's the problem we want to solve: how can we make the lookup process occur rapidly and with minimal mental engagement? That's what VoxIndex is all about.
 
