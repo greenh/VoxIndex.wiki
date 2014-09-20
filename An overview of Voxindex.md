@@ -44,17 +44,19 @@ The speech targets VoxIndex recognizes are short phrases that denote specific do
 
 And VoxIndex can even help out if you all you have is a physical, dead-tree version of a document. For example, if I could say "definition of compactness" and get back a snappy response of "page 73", it surely beats having to having to do the index-surfing and page-flipping that conventional lookup entails. (And we can think about other applications, too, like: in your favorite grocery store, you might ask, "where are the raisins?" and get back "On aisle 4 near the back".)
 
-It's worth noting that the lookup process doesn't always result in a unique outcome. Overloaded methods, for example, give rise to multiple results, as do index entries that point to multiple locations (the entry for 'ignore' in the CSS 2.1 spec has 17 entries, for example). In such a case, VoxIndex simply returns all of the results, and makes it fast and easy for the user to page through them.
+It's worth noting that the lookup process doesn't always result in a unique outcome. Overloaded methods, for example, give rise to multiple results, as do index entries that point to multiple locations (the entry for 'ignore' in the CSS 2.1 spec has 17 entries, for example). In such a case, VoxIndex simply returns _all_ of the results, and makes it fast and easy for the user to page through them.
 
-Having mentioned Siri, I probably should add that, relatively speaking, VoxIndex is pretty crude. It does speech recognition on the basis of simple grammars, and makes use of a limited form of context to simplify things. Ideally, I'd like to be able to say "Look up add in ArrayList in java" or "Look in java 1 point 7, then find the add method in the ArrayList class" (or any of a few zillion variations) and expect VoxIndex to parse the request and proceed accordingly; but we ain't there yet.
+Having mentioned Siri, I have to add that, relatively speaking, VoxIndex is pretty crude. It does speech recognition on the basis of simple grammars, and makes use of a limited form of context to simplify things. Ideally, I'd like to be able to say "Look up add in ArrayList in java" or "Look in java 1 point 7, then find the add method in the ArrayList class" (or any of a few zillion variations) and expect VoxIndex to parse the request and proceed accordingly; but we ain't there yet.
 
 Instead, a getting to the `add` method in Java's `ArrayList` class would go something like this:
 
-* I'd start by saying, "open java" (a default Javadoc tree) or "open java 1 dot 7" (to be more specific). This gives me the root Javadoc page. 
+* Start by saying, "open java" (a default Javadoc tree) or "open java 1 point 7" (to be more specific). This gives me the root Javadoc page. 
 
-* Next, I'd say: "array list" or "class array list". This brings up the `ArrayList` class's page. Note that this lookup occurs _in the context of_ the particular Java tree we opened in the first step.
+* Next, say: "array list" or "class array list". This brings up the `ArrayList` class's page. Note that this lookup occurs _in the context of_ the particular Java tree we opened in the first step.
 
-* Then, I'd say, "add" or "member add" or "method add", and that gets me a view of the first of the four variations on the `add` method. Again, this occurs in context---"add" refers to `ArrayList.add`, and not any other.
+* Then, say, "add" or "member add" or "method add", and that gets me a view of the first of the four variations on the `add` method. Again, this occurs in context---"add" refers to `ArrayList.add`, and not any other class's method of a similar name.
+
+
 
 
 
@@ -64,16 +66,17 @@ VoxIndex does have its limitations (aside from those inherent in the, um, highly
 
 Obviously, this limits what one can ask VoxIndex to look up, and engenders a nasty question: so, where _does_ the content come from? This is a question with two answers.
 
-On one hand, there's the cope-with-the-past answer. It's not pretty, and it effectively involves custom efforts to recover appropriate information from whatever source. For something like Javadoc, it's a page-scraping program that works through a tree of Javadoc HTML pages and condenses what it finds into a single document which can be imported into the database. Such a scraper is no joy (if not difficult) to write, but at least can be amortized across all Javadoc trees. 
+On one hand, there's the cope-with-the-past answer. It's not pretty, and it effectively involves custom efforts to recover appropriate information from existing sources. For something like Javadoc, it's a page-scraping program that works through a tree of Javadoc HTML pages and condenses what it finds into a single document which can be imported into the database. Such a scraper is no joy (if not difficult) to write. 
 
-But that's a lot better than the alternative, which is essentially a custom, hand-constructed document containing the necessary information. Been there, done that... and you've got to be pretty desperate to want to do it.
+But at least the cost of such a scraper can be amortized across all Javadoc trees. That's a lot better than the alternative, which is essentially a custom, one-off, hand-constructed document containing the necessary information. Been there, done that... and you've got to be really desperate to want to do it.
 
-Fortunately, there's a plan-for-the-future answer, too, and it's _much_ better: when you generate a version of some source document, generate VoxIndex index material, too! For example, when you run the `javadoc` program to generate a new documentation tree, have it generate the document for VoxIndex as part of its exertions. After all, the `javadoc` program has all the possible information about the source tree, so it's primarily just a matter of generating another document in a prescribed form.
+Fortunately, there's a plan-for-the-future answer, too, and it's _much_ better: when you generate a version of some source document, generate VoxIndex index material, too! For example, when you run the `javadoc` program to generate a new documentation tree, have it generate the document for VoxIndex as part of its exertions. After all, the `javadoc` program has all the possible information about the source tree's content, so it's primarily just a matter of generating another document in a prescribed form.
 
-Likewise for source documents in general.
+Likewise for source material in general. Writing a document? Most document preparation programs know how to generate indexes and tables of contents and suchlike already, so it doesn't seem to be too much leap to expect that they could be augmented to cough up VoxIndex-ready information, too. 
+
+ 
 
 
-VoxIndex is implemented a paired front-end/back-end. Currently, there's a 
 
 
 
