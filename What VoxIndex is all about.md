@@ -1,4 +1,4 @@
-## The Problem
+### The Problem
 
 VoxIndex is an experiment, an initial essay into solving what I view as a rather interesting problem. 
 
@@ -32,7 +32,7 @@ So, there's the problem we want to solve: how can we make the lookup process occ
 
 As an aside, it's worth contrasting this business of "lookup" with the related concept of search. I'd expect that everyone reading this is familiar with the problem of search; it's what Google or Baidu or Bing does for a living. A search service is just what you want when you're looking for something online, you believe the answer's out there somewhere, and you know more or less what you want---but you _don't_ know where the answer is at. So, you type or speak a few terms, hit the search button, and then start wading through the millions of results the search engine coughs up. And indeed, having a lot of results is often a very good thing, because you don't necessarily know a priori which result is going to provide an answer, or one that you can understand or trust. But that hardly gets you the exact spot where you know your answer lies!
 
-## VoxIndex as a solution
+### VoxIndex as a solution
 
 So, here's the idea behind VoxIndex: it mechanizes information lookup driven by _speech_. Experience suggests that even in the throes of deep concentration, it's not much of a distraction to verbally articulate a request to look something up (there's probably some deep result relating to the brain's wiring that supports this, but I'll leave that to the neurologists). 
 
@@ -44,13 +44,19 @@ And VoxIndex can even help out if you all you have is a physical, dead-tree vers
 
 It's important to note that the lookup process doesn't always result in a unique outcome. Overloaded methods, for example, give rise to multiple results, as do index entries that point to multiple locations (the entry for 'ignore' in the CSS 2.1 spec has 17 entries!). In such a case, VoxIndex simply returns all of the results, and makes it fast and easy for the user to page through them.
 
-## Chickens and eggs
+### Chickens and eggs
 
 VoxIndex does have its limitations (aside from those inherent in the, um, highly probabilistic nature of the speech recognition process). In particular, it requires that items that can be looked up be known in advance. Like, if I ask it to look up a particular Java method, it's _not_ going to go wandering about the web looking for a Javadoc tree and parsing it to find what it thinks I'm after! Instead, it requires that some particular Javadoc tree has _previously_ been scraped for its information content, and appropriately formatted and stuffed into a database on a VoxIndex server.
 
 Obviously, this limits what one can ask VoxIndex to look up, and engenders a nasty question: so, where _does_ the content come from? This is a question with two answers.
 
+On one hand, there's the cope-with-the-past answer. It's not pretty, and it effectively involves custom efforts to recover appropriate information from whatever source. For something like Javadoc, it's a page-scraping program that works through a tree of Javadoc HTML pages and condenses what it finds into a single document which can be imported into the database. Such a scraper is no joy (if not difficult) to write, but at least can be amortized across all Javadoc trees. 
 
+But that's a lot better than the alternative, which is essentially a custom, hand-constructed document containing the necessary information. Been there, done that... and you've got to be pretty desperate to want to do it.
+
+Fortunately, there's a plan-for-the-future answer, too, and it's _much_ better: when you generate a version of some source document, generate VoxIndex index material, too! For example, when you run the `javadoc` program to generate a new documentation tree, have it generate the document for VoxIndex as part of its exertions. After all, the `javadoc` program has all the possible information about the source tree, so it's primarily just a matter of generating another document in a prescribed form.
+
+Likewise for source documents in general.
 
 
 VoxIndex is implemented a paired front-end/back-end. Currently, there's a 
