@@ -42,13 +42,21 @@ At some suitably high level, VoxIndex takes the form of an app that spends its t
 
 The speech targets VoxIndex recognizes are short phrases that denote specific documents or locations in documents. For most purposes, such a target resolves into a URL. Having the URL in hand, it's then merely a matter of retrieving content at that URL and displaying it for the user's edification. 
 
-And VoxIndex can even help out if you all you have is a physical, dead-tree version of a document. For example, if I could say "definition of compactness" and get back a snappy response of "page 73", it surely beats having to having to do the index- or page-flipping-based search that one would conventionally have to do. (And we can think of other applications, too, like: in your favorite grocery store, you might ask, "where are the raisins?" and get back "On aisle 4 near the back".)
+And VoxIndex can even help out if you all you have is a physical, dead-tree version of a document. For example, if I could say "definition of compactness" and get back a snappy response of "page 73", it surely beats having to having to do the index-surfing and page-flipping that conventional lookup entails. (And we can think about other applications, too, like: in your favorite grocery store, you might ask, "where are the raisins?" and get back "On aisle 4 near the back".)
 
-It's worth noting that the lookup process doesn't always result in a unique outcome. Overloaded methods, for example, give rise to multiple results, as do index entries that point to multiple locations (the entry for 'ignore' in the CSS 2.1 spec has 17 entries!). In such a case, VoxIndex simply returns all of the results, and makes it fast and easy for the user to page through them.
+It's worth noting that the lookup process doesn't always result in a unique outcome. Overloaded methods, for example, give rise to multiple results, as do index entries that point to multiple locations (the entry for 'ignore' in the CSS 2.1 spec has 17 entries, for example). In such a case, VoxIndex simply returns all of the results, and makes it fast and easy for the user to page through them.
 
-Having mentioned Siri, I probably should add that, relatively speaking, VoxIndex is pretty crude. It does speech recognition on the basis of simple grammars, and makes use of a limited form of context to simplify things. 
+Having mentioned Siri, I probably should add that, relatively speaking, VoxIndex is pretty crude. It does speech recognition on the basis of simple grammars, and makes use of a limited form of context to simplify things. Ideally, I'd like to be able to say "Look up add in ArrayList in java" or "Look in java 1 point 7, then find the add method in the ArrayList class" (or any of a few zillion variations) and expect VoxIndex to parse the request and proceed accordingly; but we ain't there yet.
 
-So, down the road, I'd like to be able to say "Look up add in ArrayList in java" or "Open java, then find the add method in the ArrayList class" (or any of a few zillion variations) and expect VoxIndex to parse the request and proceed accordingly; but we ain't there yet.
+Instead, a getting to the `add` method in Java's `ArrayList` class would go something like this:
+
+* I'd start by saying, "open java" (a default Javadoc tree) or "open java 1 dot 7" (to be more specific). This gives me the root Javadoc page. 
+
+* Next, I'd say: "array list" or "class array list". This brings up the `ArrayList` class's page. Note that this lookup occurs _in the context of_ the particular Java tree we opened in the first step.
+
+* Then, I'd say, "add" or "member add" or "method add", and that gets me a view of the first of the four variations on the `add` method. Again, this occurs in context---"add" refers to `ArrayList.add`, and not any other.
+
+
 
 ### Chickens and eggs
 
