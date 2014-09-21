@@ -13,11 +13,12 @@ The problem is that the process of looking things up is _expensive_.
 
 For example, suppose I want to look up a Java method in the standard Java JDK Javadoc. I need to load the appropriate Javadoc page in a browser; laboriously scroll through an alphabetical list of about 3000 Java classes; click on the one specific class I want, to get the class's page loaded in the browser; and scroll down through the methods until I get the method I'm looking for. 
 
-Similarly, to look up some artifact in a textbook, I might need to consult the index or table of contents, and page through its references (turning pages until I get to the right page!) until I find the one I want. Artifacts with identifying numbers help, a little: knowing that I want "Theorem 2.3", for example, is nice, because at least I expect that I can limit my looking-up to Chapter 2, somewhere between any theorems 2.2 and 2.4; but I'm still limited by my page-turning speed.
+Similarly, to look up some artifact in a textbook, I might need to consult the index or table of contents, and page through its references (furiously flipping pages to get to the one I need) until I find the entry I want. Artifacts with identifying numbers help, a little: knowing that I want "Theorem 2.3", for example, is nice, because at least I expect that I can limit my looking-up to Chapter 2, somewhere between any theorems 2.2 and 2.4; but I'm still limited by my page-turning speed.
 
 Or, another case: have you ever had to get to a file on your computer that's buried down in a dozen layers of directories? You know just where it is. But if you're starting from the root directory using a conventional file explorer or chooser dialog, it does take a while to get there, doesn't it?
 
 Now, none of these are life-threatening when encountered on an occasional basis. However, I find myself doing them a _lot_---and marveling at just how much time I'm spending just "looking up" stuff. It adds up!
+
 There's a nastier problem, though, which has at times nearly driven me to distraction.
 
 My experience is that doing proofs and programming are alike in an interesting way: they both consist of building some construct based on a lot of smaller pieces, and a correct outcome depends on getting the details of all those small pieces right. Creating that construct is often a mentally demanding process that relies on establishing a complex mental context---a "train of thought", if you like. 
