@@ -62,7 +62,7 @@ Instead, a getting to the `add` method in Java's `ArrayList` class would go some
 
 ### Chickens and eggs
 
-VoxIndex does have its limitations (aside from those inherent in the, um, highly probabilistic nature of the speech recognition process). In particular, it requires that items that can be looked up be known in advance. Like, if I ask it to look up a particular Java method, it's _not_ going to go wandering about the web looking for a Javadoc tree and parsing it to find what it thinks I'm after! Instead, it requires that some particular Javadoc tree has _previously_ been scraped for its information content, and appropriately formatted and stuffed into a database on a VoxIndex server.
+VoxIndex does have its limitations (aside from those inherent in the, um, highly probabilistic nature of the speech recognition process). In particular, it requires that items that can be looked up be known in advance. Like, if I ask it to look up a particular Java method, it's _not_ going to go wandering about the web looking for a Javadoc tree and parsing it to find what it thinks I'm after! Instead, it requires that some particular Javadoc tree has _previously_ been scraped for its information content, and appropriately formatted and stuffed into a database on a VoxIndex server. Thus, at any point in time, the meaning of the term "java" is uniquely determined (but, of course, this doesn't preclude also having "java 1.7", "java 1.8", "newest java", etc).
 
 Obviously, this limits what one can ask VoxIndex to look up, and engenders a nasty question: so, where _does_ the content come from? This is a question with two answers.
 
