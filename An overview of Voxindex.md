@@ -62,17 +62,20 @@ Instead, a getting to the `add` method in Java's `ArrayList` class would go some
 
 ### Chickens and eggs
 
-VoxIndex does have its limitations (aside from those inherent in the, um, highly probabilistic nature of the speech recognition process). In particular, it requires that items that can be looked up be known in advance. Like, if I ask it to look up a particular Java method, it's _not_ going to go wandering about the web looking for a Javadoc tree and parsing it to find what it thinks I'm after! Instead, it requires that some particular Javadoc tree has _previously_ been scraped for its information content, and appropriately formatted and stuffed into a database on a VoxIndex server. Thus, at any point in time, the meaning of the term "java" is uniquely determined (but, of course, this doesn't preclude also having "java 1.7", "java 1.8", "newest java", etc).
+VoxIndex does have its limitations (aside from those inherent in the, um, highly probabilistic nature of the speech recognition process). In particular, it requires that items that can be looked up be known in advance. Like, if I ask it to look up a particular Java method, it's _not_ going to go wandering about the web looking for a Javadoc tree and parsing it to find what it thinks I'm after! Instead, it requires that some particular Javadoc tree has _previously_ been scraped for its information content, and appropriately formatted and stuffed into a database on a VoxIndex server. Thus, at any point in time, the meaning of the term "java" is uniquely determined (but, of course, this doesn't preclude _also_ having "java 1.7", "java 1.8", "newest java", etc).
 
-Obviously, this limits what one can ask VoxIndex to look up, and engenders a nasty question: so, where _does_ the content come from? This is a question with two answers.
+Obviously, this limits what one can ask VoxIndex to look up, and engenders a nasty question: so where exactly _does_ the content come from? This is a question with two answers.
 
 On one hand, there's the cope-with-the-past answer. It's not pretty, and it effectively involves custom efforts to recover appropriate information from existing sources. For something like Javadoc, it's a page-scraping program that works through a tree of Javadoc HTML pages and condenses what it finds into a single document which can be imported into the database. Such a scraper is no joy (if not difficult) to write. 
 
 But at least the cost of such a scraper can be amortized across all Javadoc trees. That's a lot better than the alternative, which is essentially a custom, one-off, hand-constructed document containing the necessary information. Been there, done that... and you've got to be really desperate to want to do it.
 
-Fortunately, there's a plan-for-the-future answer, too, and it's _much_ better: when you generate a version of some source document, generate VoxIndex index material, too! For example, when you run the `javadoc` program to generate a new documentation tree, have it generate the document for VoxIndex as part of its exertions. After all, the `javadoc` program has all the possible information about the source tree's content, so it's primarily just a matter of generating another document in a prescribed form.
+On the other hand, there's a plan-for-the-future answer, too, and fortunately, it's _much_ better. The idea is
+simple enough: when you generate a new version of some source document, generate VoxIndex index material, too! 
 
-Likewise for source material in general. Writing a document? Most document preparation programs know how to generate indexes and tables of contents and suchlike already, so it doesn't seem to be too much leap to expect that they could be augmented to cough up VoxIndex-ready information, too. 
+For example, we can envision a version of the `javadoc` program that's been augmented to generate VoxIndex content. Thus, when you run the `javadoc` program to generate a new documentation tree, it generates the VoxIndex content as part of its exertions. After all, the `javadoc` program has all the possible information about the source tree's content, so it's primarily just a matter of generating another document in a prescribed form.
+
+Likewise for source material in general. Writing a document? Most document preparation programs know how to generate indexes and tables of contents and suchlike already, so it doesn't seem to be too much of leap to expect that they could be augmented to cough up VoxIndex-ready content, too. 
 
  
 
