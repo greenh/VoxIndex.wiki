@@ -50,7 +50,7 @@ Having mentioned Siri, I have to add that, relatively speaking, VoxIndex is pret
 
 Instead, a getting to the `add` method in Java's `ArrayList` class would go something like this:
 
-* Start by saying, "open java" (a default Javadoc tree) or "open java 1 point 7" (to be more specific). This gives me the root Javadoc page. 
+* Start by saying, "open java" (a default Javadoc tree) or "open java 1.7" (to be more specific). This gives me the root Javadoc page. 
 
 * Next, say: "array list" or "class array list". This brings up the `ArrayList` class's page. Note that this lookup occurs _in the context of_ the particular Java tree we opened in the first step.
 
