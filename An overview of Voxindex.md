@@ -31,7 +31,9 @@ So, there's the problem we want to solve: how can we make the lookup process occ
 
 ***
 
-As an aside, it's worth contrasting this business of "lookup" with the related concept of search. I'd expect that everyone reading this is familiar with the problem of search; it's what Google or Baidu or Bing does for a living. A search service is just what you want when you're looking for something online, you believe the answer's out there somewhere, and you know more or less what you want---but you _don't_ know where the answer is at. So, you type or speak a few terms, hit the search button, and then start wading through the millions of results the search engine coughs up. And indeed, having a lot of results is often a very good thing, because you don't necessarily know a priori which result is going to provide an answer, or one that you can understand or trust. But that hardly gets you the exact spot where you know your answer lies!
+As an aside, it's worth contrasting this business of "lookup" with the related concept of search. I'd expect that everyone reading this is familiar with the problem of search; it's what Google or Baidu or Bing does for a living. A search service is just what you want when you're looking for something online. You believe the answer's out there somewhere, and you know more or less what you want---but you _don't_ know where the answer is. So, you type or speak a few terms, hit the search button, and then start wading through the millions of results the search engine coughs up. And indeed, having a lot of results is often a very good thing, because you don't necessarily know a priori which result is going to provide an answer, or one that you can understand or trust. 
+
+But if you already know where the answer is and just need to get there, search is a pretty blunt tool. 
 
 ***
 
@@ -47,9 +49,9 @@ And VoxIndex can even help out if all you have is a physical, dead-tree version 
 
 It's worth noting that the lookup process doesn't always result in a unique outcome. Overloaded methods, for example, give rise to multiple results, as do index entries that point to multiple locations (the entry for 'ignore' in the CSS 2.1 spec has 17 entries, for example). In such a case, VoxIndex simply returns _all_ of the results, and makes it fast and easy for the user to page through them.
 
-Having mentioned Siri, I have to add that, relatively speaking, VoxIndex is pretty crude. It does speech recognition on the basis of simple grammars, and makes use of a limited form of context to simplify things. Ideally, I'd like to be able to say "Look up add in ArrayList in java" or "Look in java 1 point 7, then find the add method in the ArrayList class" (or any of a few zillion variations) and expect VoxIndex to parse the request and proceed accordingly; but we ain't there yet.
+Having mentioned Siri, I have to add that, relatively speaking, VoxIndex is pretty crude. It does speech recognition on the basis of simple grammars, and makes use of a limited form of context to simplify things. Ideally, I'd like to be able to say "Look up add in ArrayList in java" or "Look in java 1.7, then find the add method in the ArrayList class" (or any of a few zillion variations) and expect VoxIndex to parse the request and proceed accordingly; but we ain't there yet.
 
-Instead, a getting to the `add` method in Java's `ArrayList` class would go something like this:
+Instead, getting to the `add` method in Java's `ArrayList` class would go something like this:
 
 * Start by saying, "open java" (a default Javadoc tree) or "open java 1.7" (to be more specific). This gives me the root Javadoc page. 
 
