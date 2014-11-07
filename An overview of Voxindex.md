@@ -82,7 +82,7 @@ Likewise for source material in general. Writing a document? Most document prepa
  
 ### Current status
 
-The good news: it is real. The current implementation consists of a back end based on Jetty, with MongoDB as its persistent store, built atop the Windows system's native speech recognizer. It provides a front end for Android, and another that's browser-based (the Android front end is functionally far more capable, as Android isn't hobbled by the limitations imposed by browsers). And it really works!
+The good news: it is real. The current implementation consists of a back end based on Jetty, with MongoDB as its persistent store, built atop the Windows system's native speech recognizer. It provides a front end for Android (aimed at tablets), and another that's browser-based (the Android front end is functionally far more capable, as Android isn't hobbled by the limitations imposed by browsers). And it really works!
 
 The not-so-good new: it's not ready for prime time. It is useable (and has even been demonstrated) on my personal systems. But while the major functional pieces are all in place, there's a bunch of loose ends that would need to be dealt with before making it generally accessible. 
 
