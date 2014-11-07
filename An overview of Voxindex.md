@@ -31,7 +31,7 @@ So, there's the problem we want to solve: how can we make the lookup process occ
 
 ***
 
-As an aside, it's worth contrasting this business of "lookup" with the related concept of search. I'd expect that everyone reading this is familiar with the problem of search; it's what Google or Baidu or Bing does for a living. A search service is just what you want when you're looking for something online. You believe the answer's out there somewhere, and you know more or less what you want---but you _don't_ know where the answer is. So, you type or speak a few terms, hit the search button, and then start wading through the millions of results the search engine coughs up. And indeed, having a lot of results is often a very good thing, because you don't necessarily know a priori which result is going to provide an answer, or one that you can understand or trust. 
+As an aside, it's worth contrasting this business of "lookup" with the related concept of search. I'd expect that everyone reading this is familiar with the problem of search; it's what Google or Baidu or Bing does for a living. A search service is just what you want when you're looking for something online: you believe the answer's out there somewhere, and you know more or less what you want---but you _don't_ know where the answer is. So, you type or speak a few terms, hit the search button, and then start wading through the millions of results the search engine coughs up. And indeed, having a lot of results is often a very good thing, because you don't necessarily know a priori which result is going to provide an answer, or one that you can understand or trust. 
 
 But if you already know where the answer is and just need to get there, search is a pretty blunt tool. 
 
@@ -41,13 +41,7 @@ But if you already know where the answer is and just need to get there, search i
 
 Here's the idea behind VoxIndex: it mechanizes information lookup driven by _speech_. Experience suggests that even in the throes of deep concentration, it's not much of a distraction to verbally articulate a request to look something up (there's probably some deep result relating to the brain's wiring that supports this, but I'll leave that to the neurologists). 
 
-At some suitably high level, VoxIndex takes the form of an app that spends its time waiting around for something to be said. When it detects some signal that might plausibly be speech, it runs it through a speech recognizer. If the results are intelligible, it then acts on the recognized speech. This is, by now, a fairly familiar pattern---think Siri or any of her vast multitude of cousins, for example. 
-
-The speech targets VoxIndex recognizes are short phrases that denote specific documents or locations in documents. For most purposes, such a target resolves into a URL. Having the URL in hand, it's then merely a matter of retrieving content at that URL and displaying it for the user's edification. 
-
-And VoxIndex can even help out if all you have is a physical, dead-tree version of a document. For example, if I could say "definition of compactness" and get back a snappy response of "page 73", it surely beats having to having to do the index-surfing and page-flipping that conventional lookup entails. (And we can think about other applications, too, like: in your favorite grocery store, you might ask, "where are the raisins?" and get back "On aisle 4 near the back".)
-
-It's worth noting that the lookup process doesn't always result in a unique outcome. Overloaded methods, for example, give rise to multiple results, as do index entries that point to multiple locations (the entry for 'ignore' in the CSS 2.1 spec has 17 entries, for example). In such a case, VoxIndex simply returns _all_ of the results, and makes it fast and easy for the user to page through them.
+At some suitably high level, VoxIndex takes the form of an app that spends its time waiting around for something to be said. When it detects some signal that might plausibly be speech, it runs it through a speech recognizer. If the results are intelligible, it then acts on the recognized speech. This is, by now, a fairly familiar pattern---think Siri or any of its vast multitude of cousins, for example. 
 
 Having mentioned Siri, I have to add that, relatively speaking, VoxIndex is pretty crude. It does speech recognition on the basis of simple grammars, and makes use of a limited form of context to simplify things. Ideally, I'd like to be able to say "Look up add in ArrayList in java" or "Look in java 1.7, then find the add method in the ArrayList class" (or any of a few zillion variations) and expect VoxIndex to parse the request and proceed accordingly; but we ain't there yet.
 
@@ -59,8 +53,13 @@ Instead, getting to the `add` method in Java's `ArrayList` class would go someth
 
 * Then, say, "add" or "member add" or "method add", and that gets me a view of the first of the four variations on the `add` method. Again, this occurs in context---"add" refers to `ArrayList.add`, and not any other class's method of a similar name.
 
+Thus, the speech targets VoxIndex recognizes are short phrases that denote specific documents or locations in documents. In the obvious case, such a target resolves into a URL. Having the URL in hand, it's then merely a matter of retrieving content at that URL and displaying it for the user's edification. 
 
+Alternatively, we can think of resolving a target into a URI that denotes a location in a PDF or similar document. 
 
+Alternatively, VoxIndex can even help out if all you have is a physical, dead-tree version of a document. For example, if I could say "definition of compactness" and get back a snappy response of "page 73", it surely beats having to having to do the index-surfing and page-flipping that conventional lookup entails. (And we can think about other applications, too, like: in your favorite grocery store, you might ask, "where are the raisins?" and get back "On aisle 4 near the back".)
+
+It's worth noting that the lookup process doesn't always result in a unique outcome. Overloaded methods, for example, give rise to multiple results, as do index entries that point to multiple locations (the entry for 'ignore' in the CSS 2.1 spec has 17 entries, for example). In such a case, VoxIndex simply returns _all_ of the results, and makes it fast and easy for the user to page through them.
 
 
 ### Chickens and eggs
@@ -81,8 +80,10 @@ For example, we can envision a version of the `javadoc` program that's been augm
 Likewise for source material in general. Writing a document? Most document preparation programs know how to generate indexes and tables of contents and suchlike already, so it doesn't seem to be too much of leap to expect that they could be augmented to cough up VoxIndex-ready content, too. 
 
  
+### Current status
 
+The good news: it is real. The current implementation consists of a back end based on Jetty, with MongoDB as its persistent store, built atop the Windows system's native speech recognizer. It provides a front end for Android, and another that's browser-based (the Android front end is functionally far more capable, as Android isn't hobbled by the limitations imposed by browsers). And it really works!
 
-
+The not-so-good new: it's not ready for prime time. It is useable (and has even been demonstrated) on my personal systems. But while the major functional pieces are all in place, there's a bunch of loose ends that would need to be dealt with before making it generally accessible. 
 
 
